@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siddhesh Garge. Senior Architect and AI Architect</title>
+<meta name="description" content="Siddhesh Garge builds production AI systems. RAG, agents and LLMOps on Java, Spring Boot and cloud. Based in Pune, India.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Siddhesh Garge. Senior Architect and AI Architect">
+<meta property="og:description" content="I build AI systems that run in production. RAG, agents, LLMOps. Java and Spring Boot underneath, AWS and Azure around it.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#fbfaf7; --ink:#161a1f; --muted:#4b5563; --line:#e7e2d8;
+  --teal:#0f766e; --teal-dark:#134e4a; --terra:#b4532a; --cream:#f7f1e5;
+  --card:#ffffff; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.logo:hover{text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px}
+.nav nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+.nav nav a{color:var(--muted)}
+.nav nav a:hover{color:var(--ink);text-decoration:none}
+section{padding:64px 0 8px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.kicker.terra{color:var(--terra)}
+h1{font-size:52px;line-height:1.05;margin:10px 0 14px;letter-spacing:-.02em}
+h2{font-size:32px;line-height:1.15;margin:8px 0 14px;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--muted)}
+.lead{font-size:20px;color:#2b333d;max-width:34em}
+.hero{max-width:760px;padding:84px 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px;align-items:flex-start}
+.btn{display:inline-block;font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;
+  background:var(--teal);color:#fff;border:1px solid var(--teal)}
+.btn:hover{background:var(--teal-dark);text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:15px;align-items:flex-start}
+.resume-wrap{position:relative;display:inline-block}
+.resume-wrap .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);
+  background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.resume-wrap:hover .tip,.resume-wrap:focus-within .tip{opacity:1;transform:translateX(-50%) translateY(0)}
+.resume-date{display:none;font-size:12.5px;color:var(--muted);margin-top:4px}
+@media (hover:none){.resume-date{display:block}.resume-wrap .tip{display:none}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card p{font-size:15.5px;margin:0}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--teal);background:#eef6f4;border-radius:8px;padding:5px 9px;margin-bottom:12px}
+.card .tag.building{color:var(--terra);background:var(--cream)}
+.card a.more{display:inline-block;margin-top:14px;font-weight:700;font-size:15px}
+.flagship{border-color:#cfe3de;background:linear-gradient(180deg,#ffffff,#f4faf8)}
+.proof{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px;font-size:14.5px;color:var(--muted)}
+.proof b{color:var(--ink)}
+.stories{background:var(--cream);border:1px solid #eadfc9;border-radius:26px;padding:36px;margin-top:22px}
+.stories h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.story-card{background:#fffdf8;border:1px solid #eadfc9;border-radius:var(--radius);padding:22px}
+.story-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:21px;line-height:1.3}
+.story-card p{font-size:15.5px}
+.story-card a.more{color:var(--terra)}
+.soon{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.skills .card h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
+.skills p{color:var(--ink);font-size:15.5px}
+form{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+fieldset{border:0;margin:0;padding:0}
+legend,label{font-size:14px;font-weight:700;display:block;margin:18px 0 8px}
+legend{margin-top:0}
+.optional{color:#8a94a3;font-weight:500}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pills label{margin:0;font-weight:600}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:15px}
+.pills input:checked + span{background:var(--teal);border-color:var(--teal);color:#fff}
+.pills input:focus-visible + span{outline:3px solid #99d5cd;outline-offset:2px}
+input[type=text],input[type=email],textarea{width:100%;border:1px solid #ddd6c9;border-radius:12px;
+  padding:13px 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #99d5cd;border-color:var(--teal)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.honeypot{display:none}
+.submit{margin-top:24px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:999px;
+  padding:16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.submit:hover{background:#000}
+.form-note{text-align:center;font-size:13.5px;margin:14px 0 0}
+#form-status{margin-top:16px;font-weight:600;color:var(--teal-dark);display:none}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:760px){
+  h1{font-size:38px}h2{font-size:27px}.lead{font-size:18px}
+  .hero{grid-template-columns:1fr;padding-top:44px;gap:28px}
+    .grid,.grid.two,.skills,.row{grid-template-columns:1fr}
+  .nav nav{gap:16px;font-size:14px}
+  section{padding-top:48px}.stories,form{padding:24px}
+}
+
+.proof-strip{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:14.5px;color:var(--muted);font-weight:600}
+.proof-strip b{color:var(--ink)}
+.timeline{margin-top:24px;border-left:2px solid var(--line);padding-left:26px}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--teal);border:3px solid var(--bg)}
+.tl-when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tl-item h3{margin:2px 0 4px}
+.tl-item p{font-size:15.5px;margin:0;max-width:44em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.step-num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="mark">SG</span> Siddhesh Garge</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#stories">Stories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="kicker">Senior Architect · AI Architect · Pune</div>
+      <h1>Siddhesh Garge</h1>
+      <p class="lead">I build AI systems that run in production. RAG, agents, LLMOps. Java and Spring Boot underneath, AWS and Azure around it. Eleven years of architecture, so the AI part sits on something solid.</p>
+      <div class="btns">
+        <a class="btn" href="#work">View my work</a>
+        <a class="btn alt" href="#contact">Start a conversation</a>
+      </div>
+      <div class="links">
+        <a href="https://github.com/SiddheshGarge" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/siddhesh-garge-385b25a8" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="resume-wrap">
+          <a href="Siddhesh_Garge_AI_Architect_Resume.pdf" download aria-label="Download resume. Updated on 24 Dec 2026.">Resume ↓</a>
+          <span class="tip" aria-hidden="true">Updated on 24 Dec 2026</span>
+          <span class="resume-date">Updated on 24 Dec 2026</span>
+        </span>
+      </div>
+    </div>
+      <div class="proof-strip">
+        <span><b>11 years</b> of architecture</span>
+        <span><b>500K+</b> users served</span>
+        <span><b>45%</b> less manual ticket handling</span>
+        <span><b>AWS Professional</b> and Microsoft certified</span>
+      </div>
+  </div>
+
+  <section id="help">
+    <div class="kicker">What I can help with</div>
+    <h2>Production AI, not demo ware</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Enterprise RAG and AI search</h3>
+        <p>Cited answers, guardrails and evals. Your AI says "I don't know" instead of making things up.</p>
+      </div>
+      <div class="card">
+        <h3>Agentic AI and LLMOps</h3>
+        <p>Taking LLM features from demo to production. And keeping them reliable once real users show up.</p>
+      </div>
+      <div class="card">
+        <h3>Java, Spring and cloud architecture</h3>
+        <p>The backend and AWS or Azure foundation that AI systems actually run on. Eleven years of it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="kicker">Selected work</div>
+    <h2>Proof, in public</h2>
+    <div class="grid two">
+      <div class="card flagship">
+        <span class="tag">Flagship project</span>
+        <h3>Enterprise Support RAG</h3>
+        <p>Spring Boot and Spring AI. Document ingestion, vector search, chat answers with citations, and a guardrail that refuses to guess when the documents have no answer. It also has an eval harness, because "looks good in a demo" is not a test.</p>
+        <div class="proof">
+          <span><b>23</b> tests</span>
+          <span><b>CI</b> green</span>
+          <span><b>Java 21</b> · pgvector</span>
+        </div>
+        <a class="more" href="https://github.com/SiddheshGarge/enterprise-support-rag" target="_blank" rel="noopener">See the code on GitHub →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Open source</span>
+        <h3>Contributions, reviewed in public</h3>
+        <p>Small, real pull requests. Configuration metadata for Spring AI, and a Maven project loader for bootcheck. No volume chasing. Just work that holds up in review.</p>
+        <a class="more" href="https://github.com/spring-projects/spring-ai/pull/7701" target="_blank" rel="noopener">Spring AI PR #7701 →</a><br>
+        <a class="more" href="https://github.com/SiddheshGarge" target="_blank" rel="noopener">More on my GitHub →</a>
+      </div>
+      <div class="card">
+        <span class="tag building">Building now</span>
+        <h3>AI Data Analyst Agent</h3>
+        <p>Ask questions in plain English, get answers from your data. Text to SQL with SELECT only guardrails, PII masking and accuracy evals. Planned for January 2027.</p>
+      </div>
+      <div class="card">
+        <span class="tag">In production</span>
+        <h3>AI powered customer support</h3>
+        <p>Agentic AI and RAG for customer support automation, running in production. Prompt engineering, retrieval design, cloud deployment and real time monitoring of answer quality.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="stories">
+      <div class="kicker terra">Stories</div>
+      <h2>Notes from building AI in production</h2>
+      <p>I write about what I learn. One lesson at a time, with the real numbers where I have them.</p>
+      <div class="grid">
+        <div class="story-card">
+          <h3>I was doing LLMOps before I knew the word</h3>
+          <p>A job application asked if I had LLMOps experience. I almost clicked No. Then I looked at what I had actually been doing in production.</p>
+          <a class="more" href="stories/llmops.html">Read the story →</a>
+        </div>
+        <div class="story-card">
+          <span class="soon">Coming soon</span>
+          <h3>A RAG system that knows when to say I don't know</h3>
+          <p>Why the most important feature of my flagship project is refusing to answer.</p>
+        </div>
+        <div class="story-card">
+          <span class="soon">Coming soon</span>
+          <h3>From Java architect to AI architect</h3>
+          <p>What eleven years of backend architecture gave me for AI work. And what I had to relearn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="kicker">About</div>
+    <h2>A bit about me</h2>
+    <p class="lead">I'm a Senior Architect based in Pune. For 11 years I've built Java and cloud systems, including AI powered customer support that runs in production today. Now my focus is agentic AI, RAG and LLMOps.</p>
+    <p>My work has mostly been in BFSI, travel, hospitality and retirement services. Regulated, high volume systems where wrong answers cost money. That background shapes how I build AI.</p>
+    <p>I also build in public. One real commit a day, and I write about what I learn. It keeps me honest.</p>
+    <p>I take select advisory and consulting work, and I'm open to senior AI architecture roles.</p>
+    <div class="links" style="margin-top:18px">
+      <a href="https://github.com/SiddheshGarge" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/siddhesh-garge-385b25a8" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="resume-wrap">
+        <a href="Siddhesh_Garge_AI_Architect_Resume.pdf" download aria-label="Download resume. Updated on 24 Dec 2026.">Resume ↓</a>
+        <span class="tip" aria-hidden="true">Updated on 24 Dec 2026</span>
+        <span class="resume-date">Updated on 24 Dec 2026</span>
+      </span>
+    </div>
+
+    <h3 style="margin-top:34px">Core skill set</h3>
+    <div class="skills" style="margin-top:14px">
+      <div class="card"><h3>AI</h3><p>Agentic AI · RAG · LLMOps · Evals · Spring AI · Prompt engineering · LLM monitoring</p></div>
+      <div class="card"><h3>Backend, my core</h3><p>Java · Spring Boot · Spring Cloud · Spring Security · Microservices · REST APIs · Kafka · Hibernate and JPA</p></div>
+      <div class="card"><h3>Cloud and data</h3><p>AWS · Azure · Kubernetes · Docker · Terraform · PostgreSQL and pgvector · Redis · CI/CD</p></div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="kicker">Achievements and certifications</div>
+    <h2>Results I can point to</h2>
+    <div class="grid two">
+      <div class="card">
+        <span class="tag">Production impact</span>
+        <h3>AI customer support automation</h3>
+        <p>45% less manual ticket handling. 70% faster responses. 35% cost savings. Agentic AI and RAG, running in production.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Scale</span>
+        <h3>Banking platform for 500K+ users</h3>
+        <p>15 microservices on AWS, 99.95% uptime, 30% lower latency. I led a team of 15+ developers on this one.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Cloud savings</span>
+        <h3>$300K+ saved every year</h3>
+        <p>20% lower cloud cost across AWS and Azure. Right sizing, auto scaling and infrastructure as code.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Recognition</span>
+        <h3>Hackathon winner, Star Performer</h3>
+        <p>Won the Microsoft GitHub Hackathon leading my team. Star Performer award at LTM in 2025. I have also run 50+ technical training sessions.</p>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="card"><h3>AWS</h3><p>Solutions Architect, Professional. DevOps Engineer, Professional.</p></div>
+      <div class="card"><h3>Microsoft Azure</h3><p>Azure Fundamentals certified.</p></div>
+      <div class="card"><h3>Agentic AI</h3><p>Agentic AI and AI Agents: A Primer for Leaders, Vanderbilt University.</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker">Experience</div>
+    <h2>Where I have worked</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-when">2024 to present</div>
+        <h3>LTIMindtree · Senior Specialist, Architect</h3>
+        <p>Architecture and technical strategy for enterprise cloud systems. Driving agentic AI adoption, including AI powered customer support in production.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2021 to 2024</div>
+        <h3>Cognizant · Senior Associate</h3>
+        <p>Led 15+ developers building a banking platform for 500K+ users. 15 microservices on AWS and Azure, 30% lower latency, deployment time cut from 4 hours to 45 minutes.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2018 to 2021</div>
+        <h3>Cybage Software · Senior Software Engineer</h3>
+        <p>Travel and hospitality platforms. APIs handling 10K+ requests a minute, 85%+ test coverage, and a booking platform doing 10K+ bookings a day.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2015 to 2018</div>
+        <h3>OmnePresent · Engineer</h3>
+        <p>Enterprise web applications in Java and Spring. Payment and notification integrations, database design, full lifecycle from requirements to production support.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:30px">Education</h3>
+    <ul style="margin:10px 0 0;padding-left:22px;color:var(--muted)">
+      <li><b style="color:var(--ink)">Master of Computer Applications (MCA)</b>, ASM's IBMR, University of Pune</li>
+      <li><b style="color:var(--ink)">Bachelor of Computer Science (BCS)</b>, Deogiri College, Aurangabad</li>
+    </ul>
+  </section>
+
+  <section id="working">
+    <div class="kicker">Working with me</div>
+    <h2>How it starts</h2>
+    <div class="steps">
+      <div class="card"><div class="step-num">1</div><h3>We talk</h3><p>You tell me the problem. A role, a system that needs AI, or an AI feature that is not reliable yet. Thirty minutes is enough.</p></div>
+      <div class="card"><div class="step-num">2</div><h3>I review</h3><p>I look at your architecture, your data and your constraints. I will tell you plainly what will work and what will not.</p></div>
+      <div class="card"><div class="step-num">3</div><h3>You get a plan</h3><p>A clear, practical plan. What to build first, what it will take, and how we will know it is working.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="kicker">Contact</div>
+    <h2>Start a conversation</h2>
+    <p class="lead">Role, consulting or collaboration. Tell me what you are building. I read every message.</p>
+
+    <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="a8a31fb7-5be5-4652-8cc5-43521df993b3">
+      <input type="hidden" name="subject" value="Portfolio inquiry from siddheshgarge.github.io">
+      <input type="hidden" name="from_name" value="Portfolio website">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset>
+        <legend>What is this about?</legend>
+        <div class="pills">
+          <label><input type="radio" name="inquiry_type" value="Role opportunity" checked><span>Role opportunity</span></label>
+          <label><input type="radio" name="inquiry_type" value="Consulting"><span>Consulting</span></label>
+          <label><input type="radio" name="inquiry_type" value="Collaboration"><span>Collaboration</span></label>
+          <label><input type="radio" name="inquiry_type" value="Other"><span>Other</span></label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="Full name">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+        </div>
+      </div>
+
+      <label for="company">Company <span class="optional">(optional)</span></label>
+      <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or team name">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required placeholder="A few lines is enough. For a role, a link to the job post helps. For consulting, tell me the problem you are trying to solve."></textarea>
+
+      <button class="submit" type="submit">Send inquiry</button>
+      <p class="form-note">No spam. Your details come only to my inbox.</p>
+      <p id="form-status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Siddhesh Garge · Pune, India</span>
+    <span><a href="https://github.com/SiddheshGarge" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/siddhesh-garge-385b25a8" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('inquiry-form');
+  var status=document.getElementById('form-status');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=form.querySelector('.submit');
+    btn.disabled=true;btn.textContent='Sending...';
+    status.style.display='none';
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(data){
+        if(data.success){
+          form.reset();
+          status.textContent='Got it. Thanks for writing. I will get back to you soon.';
+        }else{
+          status.textContent='Something went wrong. Please try again, or reach me on LinkedIn.';
+        }
+        status.style.display='block';
+      })
+      .catch(function(){
+        status.textContent='Something went wrong. Please try again, or reach me on LinkedIn.';
+        status.style.display='block';
+      })
+      .finally(function(){btn.disabled=false;btn.textContent='Send inquiry';});
+  });
+})();
+</script>
+</body>
+</html>
